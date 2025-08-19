@@ -1,0 +1,39 @@
+import React, { useState } from "react";
+import "./App.css";
+
+const images = [
+  "https://picsum.photos/300/200?random=1",
+  "https://picsum.photos/300/200?random=2",
+  "https://picsum.photos/300/200?random=3",
+  "https://picsum.photos/300/200?random=4",
+  "https://picsum.photos/300/200?random=5",
+  "https://picsum.photos/300/200?random=6",
+];
+
+function App() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="container">
+      <h1>📸 Image Gallery Grid</h1>
+      <div className="grid">
+        {images.map((img, index) => (
+          <img
+            key={index}
+            src={img}
+            alt="gallery"
+            onClick={() => setSelected(img)}
+          />
+        ))}
+      </div>
+
+      {selected && (
+        <div className="modal" onClick={() => setSelected(null)}>
+          <img src={selected} alt="selected" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
